@@ -1,0 +1,659 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+
+  <meta name="description"
+    content="Conheça nossa empresa. Excelência, inovação e soluções profissionais para impulsionar seus resultados.">
+
+  <title>EMPRESA | Excelência e Soluções</title>
+
+  <style>
+    :root {
+      --navy: #101c2c;
+      --navy-light: #1b3048;
+      --gold: #c9a45c;
+      --white: #ffffff;
+      --gray: #64748b;
+      --light: #f4f6f9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* CABEÇALHO */
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    }
+
+    .header-content {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      font-size: 14px;
+      transition: color .25s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 1px solid #64748b;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* DESTAQUE */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(100deg,
+          rgba(16,28,44,.97),
+          rgba(16,28,44,.80)),
+        linear-gradient(135deg, #263f59, #101c2c);
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.13;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: #d1d9e3;
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: #101c2c;
+      padding: 15px 30px;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* SEÇÕES */
+
+    section {
+      padding: 95px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+    }
+
+    /* SOBRE */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-panel {
+      background: var(--navy);
+      min-height: 330px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      color: white;
+      text-align: center;
+    }
+
+    .about-panel strong {
+      color: var(--gold);
+      font-size: 28px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .about-text h2 {
+      font-size: 34px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--gray);
+      margin-bottom: 15px;
+    }
+
+    /* SERVIÇOS */
+
+    .services-section {
+      background: var(--light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service {
+      background: white;
+      padding: 35px 28px;
+      border-radius: 6px;
+      border-bottom: 3px solid transparent;
+      box-shadow: 0 5px 25px rgba(16,28,44,.04);
+      transition: .3s;
+    }
+
+    .service:hover {
+      border-bottom-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .service-number {
+      color: var(--gold);
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .service h3 {
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .service p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    /* DIFERENCIAIS */
+
+    .features {
+      background: var(--navy);
+      color: white;
+    }
+
+    .features .section-heading h2 {
+      color: white;
+    }
+
+    .features .section-heading p {
+      color: #cbd5e1;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      text-align: center;
+    }
+
+    .feature {
+      padding: 20px;
+    }
+
+    .feature h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    /* CONTATO */
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: var(--gray);
+      margin: 15px auto 30px;
+      max-width: 600px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      background: #0a1421;
+      color: #cbd5e1;
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    footer p {
+      font-size: 13px;
+      margin: 5px 0;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 800px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .header-content {
+        position: relative;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: -5.55%;
+        width: 111.1%;
+        padding: 25px 5%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      .services-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-content">
+
+      <a class="brand" href="#inicio">
+        EMPRESA<span>.</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="menu">
+        ☰
+      </button>
+
+      <nav id="menu" aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Institucional</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            Excelência • Confiança • Resultados
+          </div>
+
+          <h1>
+            Construindo resultados com profissionalismo e inovação.
+          </h1>
+
+          <p>
+            Soluções estratégicas, atendimento de qualidade
+            e compromisso com a excelência em cada projeto.
+          </p>
+
+          <a href="#contato" class="button">
+            Conheça nossa empresa
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+
+        <div class="about-panel">
+          <div>
+            <strong>NOSSO COMPROMISSO</strong>
+            <p>Qualidade, transparência e evolução contínua.</p>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <div class="eyebrow">Quem somos</div>
+
+          <h2>Uma empresa orientada pela excelência.</h2>
+
+          <p>
+            Nossa empresa tem como propósito oferecer
+            soluções profissionais com responsabilidade,
+            qualidade e dedicação.
+          </p>
+
+          <p>
+            Trabalhamos com foco nas necessidades de nossos
+            clientes, valorizando relações transparentes
+            e resultados consistentes.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="services-section" id="servicos">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">O que fazemos</div>
+          <h2>Nossas soluções</h2>
+          <p>
+            Conheça algumas das áreas em que nossa empresa
+            pode contribuir para o seu crescimento.
+          </p>
+        </div>
+
+        <div class="services-grid">
+
+          <article class="service">
+            <div class="service-number">01</div>
+            <h3>Soluções profissionais</h3>
+            <p>
+              Serviços desenvolvidos com atenção aos detalhes
+              e compromisso com a qualidade.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="service-number">02</div>
+            <h3>Atendimento especializado</h3>
+            <p>
+              Relacionamento próximo, transparente e focado
+              nas necessidades de cada cliente.
+            </p>
+          </article>
+
+          <article class="service">
+            <div class="service-number">03</div>
+            <h3>Desenvolvimento estratégico</h3>
+            <p>
+              Planejamento e soluções orientados para
+              oportunidades e resultados sustentáveis.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="diferenciais">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Nossos diferenciais</div>
+          <h2>Por que escolher nossa empresa?</h2>
+          <p>
+            Acreditamos que confiança e qualidade são
+            fundamentais para construir parcerias duradouras.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature">
+            <h3>Comprometimento</h3>
+            <p>
+              Responsabilidade em todas as etapas
+              do nosso trabalho.
+            </p>
+          </article>
+
+          <article class="feature">
+            <h3>Transparência</h3>
+            <p>
+              Comunicação clara e relações profissionais
+              baseadas na confiança.
+            </p>
+          </article>
+
+          <article class="feature">
+            <h3>Qualidade</h3>
+            <p>
+              Busca constante pela excelência
+              em nossos serviços.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container">
+
+        <div class="eyebrow">Fale conosco</div>
+
+        <div class="section-heading">
+          <h2>Vamos construir uma parceria?</h2>
+          <p>
+            Entre em contato com nossa equipe e conheça
+            melhor nossas soluções.
+          </p>
+        </div>
+
+        <a
+          class="button"
+          href="mailto:contato@suaempresa.com">
+          Contato comercial
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <strong>EMPRESA.</strong>
+
+      <p>
+        &copy; <span id="year"></span> EMPRESA.
+        Todos os direitos reservados.
+      </p>
+
+      <p>Excelência em cada detalhe.</p>
+
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const year = document.getElementById("year");
+      const menu = document.getElementById("menu");
+      const toggle = document.querySelector(".menu-toggle");
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      if (menu && toggle) {
+        toggle.addEventListener("click", () => {
+          const isOpen = menu.classList.toggle("active");
+
+          toggle.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+          );
+
+          toggle.setAttribute(
+            "aria-label",
+            isOpen ? "Fechar menu" : "Abrir menu"
+          );
+        });
+
+        menu.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            menu.classList.remove("active");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "Abrir menu");
+          });
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
